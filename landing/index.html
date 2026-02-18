@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizcap — Fast business loans. Same-day funding, $5k–$7.5m.</title>
-  <meta name="description" content="Short-term business loans. Apply online in minutes. Same-day decision. Same-day funding. Borrow $5k to $7.5m." />
+  <title>Bizcap — Fast, flexible short-term business loans for UK SMEs</title>
+  <meta name="description" content="Short-term business loans for UK SMEs. Apply online in minutes. Same-day decision. Same-day funding. Borrow $5k to $7.5m. Transparent pricing, flexible terms." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       --text-muted: #555555;
       --accent: #0C79C1;
       --accent-hover: #0a6ba8;
+      --accent-light: rgba(12, 121, 193, 0.1);
       --success: #34d399;
       --radius: 12px;
       --font-sans: 'DM Sans', system-ui, sans-serif;
@@ -53,6 +54,10 @@
     header {
       padding: 1.25rem 0;
       border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .header-inner {
@@ -90,7 +95,7 @@
     }
 
     nav a:hover {
-      color: var(--text);
+      color: var(--accent);
     }
 
     .btn {
@@ -127,7 +132,7 @@
 
     .btn-ghost:hover {
       background: var(--surface);
-      border-color: var(--text-muted);
+      border-color: var(--accent);
     }
 
     /* Hero */
@@ -139,7 +144,7 @@
     .hero-badge {
       display: inline-block;
       padding: 0.35rem 0.85rem;
-      background: rgba(12, 121, 193, 0.15);
+      background: var(--accent-light);
       color: var(--accent);
       font-size: 0.8rem;
       font-weight: 600;
@@ -156,31 +161,20 @@
       line-height: 1.15;
       letter-spacing: -0.03em;
       margin: 0 0 1.25rem;
-      max-width: 18ch;
+      max-width: 20ch;
       margin-left: auto;
       margin-right: auto;
     }
 
-    .hero h1 .line2 {
+    .hero h1 .accent {
       color: var(--accent);
     }
 
     .hero p {
       font-size: 1.2rem;
       color: var(--text-muted);
-      max-width: 42ch;
+      max-width: 48ch;
       margin: 0 auto 2rem;
-    }
-
-    .hero-quote {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--text-muted);
-      border-left: 3px solid var(--accent);
-      padding-left: 1rem;
-      margin: 0 auto 2.5rem;
-      max-width: 38ch;
-      text-align: left;
     }
 
     .hero-ctas {
@@ -225,7 +219,7 @@
       color: var(--text-muted);
     }
 
-    /* Benefits */
+    /* Sections */
     .section {
       padding: 3rem 0 4rem;
     }
@@ -238,6 +232,68 @@
       text-align: center;
     }
 
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 56ch;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    /* Persona cards */
+    .personas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .persona-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .persona-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .persona-card .name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .persona-card .role {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .persona-card .quote {
+      font-style: italic;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      padding-left: 1rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .persona-card .needs {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .persona-card .needs strong {
+      color: var(--text);
+    }
+
+    /* Benefits */
     .benefits {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -260,7 +316,7 @@
     .benefit-card .icon {
       width: 48px;
       height: 48px;
-      background: rgba(12, 121, 193, 0.2);
+      background: var(--accent-light);
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -277,6 +333,44 @@
 
     .benefit-card p {
       font-size: 0.95rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Process steps */
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .process-step {
+      text-align: center;
+    }
+
+    .process-step .number {
+      width: 56px;
+      height: 56px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 1rem;
+    }
+
+    .process-step h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
       color: var(--text-muted);
       margin: 0;
     }
@@ -321,6 +415,30 @@
       max-width: 36ch;
       margin-left: auto;
       margin-right: auto;
+    }
+
+    /* Trust badges */
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    .trust-badge {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .trust-badge strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.25rem;
     }
 
     /* Footer */
@@ -371,7 +489,8 @@
       <a href="#" class="logo">Bizcap<span>.</span></a>
       <nav>
         <a href="#how-it-works">How it works</a>
-        <a href="#benefits">Why Bizcap</a>
+        <a href="#for-you">For your business</a>
+        <a href="#advisers">For advisers</a>
         <a href="#apply" class="btn btn-primary">Apply now</a>
       </nav>
     </div>
@@ -380,10 +499,9 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <p class="hero-badge">Short-term business finance</p>
-        <h1>Fast business loans. Same-day funding, $5k–$7.5m.</h1>
-        <p>No long forms. No weeks of waiting. Apply online in minutes, get a same-day decision, and we can fund same day. Cash flow sorted—so you can get back to running your business.</p>
-        <blockquote class="hero-quote">"I need the money by Friday. I don't have time for a 20-page form and a three-week wait."</blockquote>
+        <p class="hero-badge">Non-bank SME fintech lender</p>
+        <h1>Fast, flexible short-term business loans for <span class="accent">cash flow</span></h1>
+        <p>When banks are slow and overdrafts don't cut it, Bizcap gives UK SMEs fast decisions, flexible terms, and transparent pricing. Apply online in minutes—funds in days, not weeks.</p>
         <div class="hero-ctas">
           <a href="#apply" class="btn btn-primary">Check eligibility — 2 min</a>
           <a href="#how-it-works" class="btn btn-ghost">How it works</a>
@@ -412,40 +530,81 @@
       </div>
     </div>
 
+    <section class="section" id="for-you">
+      <div class="wrap">
+        <h2 class="section-title">Built for businesses like yours</h2>
+        <p class="section-subtitle">Whether you need funds urgently, have seasonal cash flow, or are building your track record—we understand what you need.</p>
+        
+        <div class="personas">
+          <div class="persona-card">
+            <div class="name">Urgent Sarah</div>
+            <div class="role">Time-sensitive operator</div>
+            <blockquote class="quote">"I need the money by Friday. I don't have time for a 20-page form and a three-week wait."</blockquote>
+            <div class="needs">
+              <strong>You need:</strong> Speed and simplicity. Funds in days, not weeks. No long processes.
+            </div>
+          </div>
+
+          <div class="persona-card">
+            <div class="name">Seasonal Sam</div>
+            <div class="role">Cyclical business owner</div>
+            <blockquote class="quote">"We're busy in summer and quiet in winter. I need finance that fits that, not a one-size-fits-all loan."</blockquote>
+            <div class="needs">
+              <strong>You need:</strong> Flexible terms and amounts. Borrow when you need it, repay when revenue arrives.
+            </div>
+          </div>
+
+          <div class="persona-card">
+            <div class="name">First-time Fran</div>
+            <div class="role">Newer business borrower</div>
+            <blockquote class="quote">"We're still building our track record. I need a lender that can look at our business, not just our age."</blockquote>
+            <div class="needs">
+              <strong>You need:</strong> Accessibility despite limited history. Transparent pricing you can trust.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="how-it-works">
       <div class="wrap">
         <h2 class="section-title">Simple. Fast. No runaround.</h2>
-        <div class="benefits">
-          <div class="benefit-card">
-            <div class="icon">1</div>
+        <p class="section-subtitle">Three steps from application to funds. All online, all transparent.</p>
+        
+        <div class="process">
+          <div class="process-step">
+            <div class="number">1</div>
             <h3>Check eligibility in 2 minutes</h3>
             <p>Amount, term, and a few quick questions. No hard search until you're ready. Instant indication.</p>
           </div>
-          <div class="benefit-card">
-            <div class="icon">2</div>
+          <div class="process-step">
+            <div class="number">2</div>
             <h3>Apply online — one short form</h3>
-            <p>Link your business bank or upload statements. One digital application, save and return anytime.</p>
+            <p>Link your business bank (open banking) or upload statements. One digital application, save and return anytime.</p>
           </div>
-          <div class="benefit-card">
-            <div class="icon">3</div>
-            <h3>Same-day decision</h3>
+          <div class="process-step">
+            <div class="number">3</div>
+            <h3>Same-day decision & funding</h3>
             <p>Most applications get a decision the same day. Approve, sign online, and we can fund same day.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="benefits">
+    <section class="section">
       <div class="wrap">
-        <h2 class="section-title">Built for busy business owners</h2>
-        <p style="text-align: center; color: var(--text-muted); max-width: 52ch; margin: 0 auto 1.5rem;">Payroll, suppliers, tax, or seasonal stock—when you need working capital quickly, we're built for speed and clarity.</p>
+        <h2 class="section-title">Why choose Bizcap</h2>
+        <p class="section-subtitle">Fast decisions, flexible terms, transparent pricing—built for UK SMEs who need working capital without the bank hassle.</p>
+        
         <div class="use-cases">
           <span class="use-case">Payroll</span>
           <span class="use-case">Supplier invoices</span>
           <span class="use-case">Tax bills</span>
           <span class="use-case">Seasonal stock</span>
           <span class="use-case">Cash flow gaps</span>
+          <span class="use-case">Working capital</span>
         </div>
+
         <div class="benefits" style="margin-top: 2rem;">
           <div class="benefit-card">
             <div class="icon">⚡</div>
@@ -455,13 +614,57 @@
           <div class="benefit-card">
             <div class="icon">📄</div>
             <h3>Transparent pricing</h3>
-            <p>Total cost and repayments shown upfront. No hidden fees in the core loan.</p>
+            <p>Total cost and repayments shown upfront. APR and fees clear before you commit. No hidden charges.</p>
           </div>
           <div class="benefit-card">
             <div class="icon">✓</div>
             <h3>Short-term, not long lock-in</h3>
             <p>Borrow for the gap you have. Terms from 1 to 12 months so you're not tied for years.</p>
           </div>
+          <div class="benefit-card">
+            <div class="icon">🔒</div>
+            <h3>Digital-first, secure</h3>
+            <p>Apply online, e-signatures, borrower portal. Bank-level security and FCA regulated.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">💼</div>
+            <h3>Built for SMEs</h3>
+            <p>We understand seasonal businesses, newer companies, and urgent needs. No one-size-fits-all.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">🔄</div>
+            <h3>Early repayment option</h3>
+            <p>Repay early when you can. Clear rebate or fee structure so you can optimise cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="advisers" style="background: var(--surface);">
+      <div class="wrap">
+        <h2 class="section-title">For accountants and brokers</h2>
+        <p class="section-subtitle">Recommend a lender that delivers. Fast decisions, transparent terms, and reliable outcomes—so your clients aren't let down.</p>
+        
+        <div class="benefits">
+          <div class="benefit-card">
+            <div class="icon">📊</div>
+            <h3>Fast and reliable</h3>
+            <p>Same-day decisions mean your clients get answers quickly. No back-and-forth delays.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">💬</div>
+            <h3>Clear communication</h3>
+            <p>Transparent pricing and terms. One clear application process. Protect your reputation.</p>
+          </div>
+          <div class="benefit-card">
+            <div class="icon">🤝</div>
+            <h3>Partner programme</h3>
+            <p>Simple referral process and tracking. Coming soon: dedicated portal for multi-client management.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
         </div>
       </div>
     </section>
@@ -473,12 +676,29 @@
         <a href="#" class="btn btn-primary">Start application</a>
       </section>
     </div>
+
+    <div class="wrap">
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <strong>FCA Regulated</strong>
+          Authorised and regulated by the Financial Conduct Authority
+        </div>
+        <div class="trust-badge">
+          <strong>UK GDPR Compliant</strong>
+          Your data is secure and protected
+        </div>
+        <div class="trust-badge">
+          <strong>Transparent Pricing</strong>
+          No hidden fees in the core loan
+        </div>
+      </div>
+    </div>
   </main>
 
   <footer>
     <div class="wrap">
       <p>Bizcap is a trading name of [Entity]. Authorised and regulated by the Financial Conduct Authority. Loans subject to status and eligibility.</p>
-      <p style="margin-top: 0.5rem;"><a href="#">Privacy</a> · <a href="#">Terms</a></p>
+      <p style="margin-top: 0.5rem;"><a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Complaints</a></p>
     </div>
   </footer>
 </body>
